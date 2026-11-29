@@ -26,6 +26,11 @@ export default {
             return Response.redirect("https://sabinelementary.leilakeyes.com/", 302);
         }
 
+        // Leila's Starbucks reviews live on their own subdomain.
+        if (/^\/starbucks(\/|$)/i.test(url.pathname)) {
+            return Response.redirect("https://starbucks.leilakeyes.com/", 302);
+        }
+
         if (url.pathname === "/api/forms" && request.method === "POST") {
             return handleForm(request, env);
         }
